@@ -1,0 +1,31 @@
+.editor-agent-frame{--ed-accent:#ff5a1f;overflow:hidden;container-type:size;isolation:isolate;background:var(--editor-agent-background,#08090c)}
+.editor-agent-overlay{position:absolute;inset:0;--editor-overlay-elapsed:0ms}
+.editor-overlay-preview{border:0;max-width:100%;min-height:0;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;box-sizing:border-box;cursor:default;user-select:none}
+.editor-overlay-preview small{display:block;margin-top:.3em;font-size:.34em;font-weight:500;line-height:1.25}
+.editor-overlay-preview.is-backgrounds{z-index:1;pointer-events:none}
+.editor-overlay-preview.is-transitions{z-index:3;pointer-events:none;animation:editor-overlay-reveal .65s ease both}
+.editor-overlay-preview.is-lower-thirds{max-width:84%;padding:.3em .45em;border-left:.12em solid var(--ed-accent);text-shadow:0 2px 10px #0009}
+.editor-overlay-preview.is-logos .editor-overlay-logo{display:grid;place-items:center;width:1.45em;height:1.45em;border-radius:.25em}
+.editor-overlay-preview.is-callouts{max-width:84%}
+.editor-overlay-preview.style-lead-in-caption{box-shadow:0 .06em 0 #111}
+.editor-overlay-preview.style-heavy-caption .editor-overlay-copy{padding:.03em .15em;border-radius:.12em;background:#111}
+.editor-overlay-preview.style-accent-caption .editor-overlay-copy{text-decoration:underline;text-decoration-color:var(--ed-accent);text-decoration-thickness:.08em;text-underline-offset:.1em}
+.editor-overlay-preview.style-kinetic-caption .editor-overlay-copy>span{transition:color 90ms linear}
+.editor-overlay-arrow{position:absolute;top:-.7em;left:-.35em;font-size:.9em}
+.editor-overlay-badge-mark{position:absolute;top:-.38em;right:-.38em;display:grid;place-items:center;width:.65em;height:.65em;border-radius:50%;color:#fff;font-size:.42em}
+.editor-overlay-list{line-height:1.7!important}
+.editor-overlay-preview.element-big-title,.editor-overlay-preview.element-kinetic-words,.editor-overlay-preview.element-typewriter,.editor-overlay-preview.element-badge-pop,.editor-overlay-preview.element-logo-spin,.editor-overlay-preview.element-svg-logo-reveal{animation:editor-element-enter .32s cubic-bezier(.2,.8,.2,1) both}
+.editor-overlay-preview.element-bar-lower-third,.editor-overlay-preview.element-pill-name-tag{animation:editor-element-enter .28s ease-out both}
+.editor-overlay-preview.element-shape-grow{animation:editor-shape-grow .55s cubic-bezier(.2,.8,.2,1) both}
+.editor-overlay-preview.element-circle-reveal{animation:editor-circle-reveal .55s ease-out both}
+.editor-overlay-preview.element-shutter-open{animation:editor-shutter .6s ease-out both}
+.editor-overlay-preview.element-shutter-cut{animation:editor-flash-cut .45s ease-out both}
+.editor-overlay-preview.element-wipe{animation:editor-wipe .5s ease-out both}
+.editor-agent-overlay .editor-overlay-preview{animation-delay:var(--editor-overlay-elapsed)!important}
+@keyframes editor-overlay-reveal{from{opacity:0;transform:scale(.98)}to{opacity:.65;transform:scale(1)}}
+@keyframes editor-element-enter{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes editor-shape-grow{from{opacity:0;clip-path:circle(0 at 50% 50%)}to{opacity:.75;clip-path:circle(72% at 50% 50%)}}
+@keyframes editor-circle-reveal{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(72% at 50% 50%)}}
+@keyframes editor-shutter{0%{clip-path:inset(0 0 48%);opacity:.8}100%{clip-path:inset(0);opacity:.65}}
+@keyframes editor-flash-cut{0%{opacity:1}35%{opacity:.2}100%{opacity:.65}}
+@keyframes editor-wipe{from{clip-path:polygon(0 100%,0 100%,0 100%,0 100%)}to{clip-path:polygon(0 100%,0 75%,100% 0,100% 100%)}}

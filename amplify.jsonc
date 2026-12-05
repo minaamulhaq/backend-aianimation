@@ -1,0 +1,12 @@
+{
+  "name": "aivid-backend",
+  "env": {
+    "preview": {},
+    "production": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx @aws-amplifygen3/adapter-nextjs",
+    "output_directory": ".amplify"
+  }
+}

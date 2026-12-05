@@ -1,0 +1,4 @@
+﻿project_id = "ai-vid-auth-repair"
+[auth.third_party.clerk]
+enabled = true
+domain = "social-falcon-250.clerk.accounts.dev"

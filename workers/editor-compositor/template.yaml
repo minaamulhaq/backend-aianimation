@@ -1,0 +1,40 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Isolated FFmpeg compositor for AI Video Editor exports
+
+Parameters:
+  RenderBucketName:
+    Type: String
+    Description: Existing private S3 bucket used by the editor for sources and exports
+
+Resources:
+  EditorCompositor:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      Timeout: 900
+      MemorySize: 4096
+      EphemeralStorage:
+        Size: 10240
+      Environment:
+        Variables:
+          EDITOR_RENDER_BUCKET: !Ref RenderBucketName
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - s3:GetObject
+                - s3:PutObject
+                - s3:DeleteObject
+              Resource: !Sub arn:${AWS::Partition}:s3:::${RenderBucketName}/editor-render-work/*
+    Metadata:
+      Dockerfile: Dockerfile
+      DockerContext: .
+      DockerTag: nodejs22-v1
+
+Outputs:
+  EditorCompositorFunctionName:
+    Description: Configure as EDITOR_COMPOSITOR_LAMBDA_FUNCTION_NAME in the app
+    Value: !Ref EditorCompositor
+  EditorCompositorFunctionArn:
+    Value: !GetAtt EditorCompositor.Arn
